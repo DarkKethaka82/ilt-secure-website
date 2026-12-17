@@ -1,0 +1,14 @@
+{
+  "name": "ilt-secure-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Secure-by-design website and DevSecOps pipeline for a training institute",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "serve": "npm run build && node scripts/serve.mjs"
+  }
+}

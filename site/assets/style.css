@@ -1,0 +1,28 @@
+:root { --navy: #0f2a4a; --gold: #c9a227; --ink: #1c2430; --bg: #f6f7f9; --muted: #5b6573; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+a { color: var(--navy); }
+.top { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5vw; background: var(--navy); }
+.top a { color: #fff; text-decoration: none; margin-left: 1.25rem; }
+.top .logo { margin: 0; font-weight: 800; font-size: 1.4rem; color: var(--gold); }
+.top a[aria-current] { border-bottom: 2px solid var(--gold); }
+main { max-width: 960px; margin: 0 auto; padding: 2rem 5vw; }
+.hero { text-align: center; padding: 3rem 0; }
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--navy); margin: 0 0 .5rem; }
+.lead { font-size: 1.2rem; color: var(--muted); }
+.btn { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 700; padding: .7rem 1.4rem; border: 0; border-radius: 6px; text-decoration: none; cursor: pointer; font-size: 1rem; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.cards article { background: #fff; padding: 1.25rem; border-radius: 8px; border-top: 4px solid var(--gold); }
+.cards h2 { font-size: 1.1rem; margin-top: 0; color: var(--navy); }
+form { display: grid; gap: .4rem; max-width: 560px; }
+label { font-weight: 600; margin-top: .6rem; }
+input, select, textarea { font: inherit; padding: .6rem; border: 1px solid #b8c0cc; border-radius: 6px; width: 100%; }
+.check { font-weight: 400; display: flex; gap: .5rem; align-items: flex-start; }
+.check input { width: auto; margin-top: .35rem; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+#status { min-height: 1.6em; font-weight: 600; }
+#status.ok { color: #176b3a; }
+#status.err { color: #a11d1d; }
+footer { text-align: center; padding: 2rem 5vw; color: var(--muted); }
+.small { font-size: .85rem; }

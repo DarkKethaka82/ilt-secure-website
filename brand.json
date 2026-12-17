@@ -1,0 +1,8 @@
+{
+  "_note": "All organisation branding lives here. To rebrand (e.g. to a fictional institute), edit these values and run `npm run build`. See docs/REBRAND.md.",
+  "name": "Institute of Leadership and Technology",
+  "short": "ILT",
+  "tagline": "Career-focused education in Colombo, Sri Lanka",
+  "city": "Colombo, Sri Lanka",
+  "year": "2026"
+}

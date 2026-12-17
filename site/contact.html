@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | {{short}}</title>
+  <meta name="description" content="Send an enquiry to {{name}}.">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/form.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">{{short}}</a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/programmes.html">Programmes</a>
+      <a href="/contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Make an enquiry</h1>
+    <p>Demo form: enquiries are validated and then discarded. Nothing is stored or emailed. Please don't enter real personal data.</p>
+
+    <form id="enquiry" action="/api/enquiry" method="post" novalidate>
+      <label for="name">Full name</label>
+      <input id="name" name="name" required maxlength="80" autocomplete="name">
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required maxlength="254" autocomplete="email">
+
+      <label for="programme">Programme</label>
+      <select id="programme" name="programme" required>
+        <option value="">Choose…</option>
+        <option value="cth">CTH Hospitality &amp; Barista</option>
+        <option value="btec">BTEC Business</option>
+        <option value="english">English &amp; IELTS</option>
+        <option value="ai">AI &amp; Technology</option>
+      </select>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required maxlength="1000" rows="5"></textarea>
+
+      <!-- Honeypot: hidden from people, filled in by naive bots. -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="started" id="started">
+
+      <label class="check"><input type="checkbox" name="consent" value="yes" required> I agree that {{short}} may use these details only to reply to this enquiry.</label>
+
+      <button class="btn" type="submit">Send enquiry</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; {{year}} {{name}} &middot; {{city}}</p>
+    <p class="small">Security portfolio build. Not the official ILT website.</p>
+  </footer>
+</body>
+</html>

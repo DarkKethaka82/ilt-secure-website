@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{short}} | {{name}}</title>
+  <meta name="description" content="{{name}}: {{tagline}}.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="/">{{short}}</a>
+    <nav aria-label="Main">
+      <a href="/" aria-current="page">Home</a>
+      <a href="/programmes.html">Programmes</a>
+      <a href="/contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>{{name}}</h1>
+      <p class="lead">{{tagline}}.</p>
+      <a class="btn" href="/programmes.html">Explore programmes</a>
+    </section>
+
+    <section class="cards" aria-label="Highlights">
+      <article><h2>Internationally recognised</h2><p>Programmes aligned with BTEC, CTH and other awarding bodies.</p></article>
+      <article><h2>Career focused</h2><p>Practical training in hospitality, business, English and technology.</p></article>
+      <article><h2>Built securely</h2><p>This site is a security showcase: hardened headers, a tested enquiry form and an automated security pipeline.</p></article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; {{year}} {{name}} &middot; {{city}}</p>
+    <p class="small">Security portfolio build. Not the official ILT website. <a href="/.well-known/security.txt">Report a vulnerability</a></p>
+  </footer>
+</body>
+</html>
