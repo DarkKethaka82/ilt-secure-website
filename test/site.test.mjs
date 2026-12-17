@@ -9,7 +9,7 @@ const html = readdirSync("dist").filter((f) => f.endsWith(".html")).map((f) => [
 
 test("required security headers are present", () => {
   for (const h of ["Content-Security-Policy", "Strict-Transport-Security", "X-Content-Type-Options: nosniff",
-    "X-Frame-Options: DENY", "Referrer-Policy", "Permissions-Policy", "Cross-Origin-Opener-Policy"]) {
+    "X-Frame-Options: DENY", "Referrer-Policy", "Permissions-Policy", "Cross-Origin-Opener-Policy", "Cross-Origin-Embedder-Policy"]) {
     assert.ok(headers.includes(h), `missing ${h}`);
   }
 });

@@ -14,7 +14,7 @@ Each control, what it stops, and how it is verified.
 | `X-Content-Type-Options` | `nosniff` | The browser guessing that an uploaded text file is a script |
 | `Referrer-Policy` | `strict-origin-when-cross-origin` | Leaking full URLs (which may contain data) to other sites |
 | `Permissions-Policy` | camera, microphone, geolocation, payment… all off | A compromised script using powerful browser features |
-| `Cross-Origin-Opener-Policy` / `-Resource-Policy` | `same-origin` | Cross-window attacks (e.g. Spectre-style leaks, tab-nabbing) |
+| `Cross-Origin-Opener-` / `-Resource-` / `-Embedder-Policy` | `same-origin` / `require-corp` | Cross-window attacks (e.g. Spectre-style leaks, tab-nabbing) |
 
 **Why no `'unsafe-inline'`:** it would let any injected `<script>` run, which defeats the CSP. All JavaScript and CSS live in files under `/assets/`, and `test/site.test.mjs` fails the build if an inline script, style or `onclick=` appears.
 
@@ -40,7 +40,7 @@ The order of checks is deliberate, cheapest first:
 | SAST | Semgrep (JS, secrets, Actions rulesets) | Static analysis | Insecure code patterns |
 | SAST | CodeQL `security-extended` | Static analysis | Data-flow vulnerabilities (results in GitHub's Security tab) |
 | Dependency review | GitHub | SCA | A pull request adds a dependency with a known vulnerability (moderate+) |
-| DAST | OWASP ZAP baseline | Dynamic | The running site shows a passive scan warning (missing headers, cookie flags, info leaks…) |
+| DAST | OWASP ZAP baseline | Dynamic | The running site shows any passive-scan warning (missing headers, cookie flags, info leaks…). Each accepted finding is suppressed in `.zap/rules.tsv` with a written reason |
 
 **Supply-chain hardening of the pipeline itself:**
 - Every Action is pinned to a **full commit SHA**, not a tag. Tags can be moved by an attacker who compromises the Action's repo (as in the 2025 `tj-actions/changed-files` incident).

@@ -1,1 +1,5 @@
-10035	IGNORE	(Strict-Transport-Security: set by _headers on Cloudflare; not applicable to the local http test server)
+10035	IGNORE	(HSTS: set in _headers and served by Cloudflare over HTTPS; not applicable to the plain-http CI test server)
+10049	IGNORE	(Non-Storable Content: informational cache classification, not a vulnerability)
+10094	IGNORE	(Base64 Disclosure: false positive on the advisories URL in security.txt)
+10202	IGNORE	(Anti-CSRF tokens: CSRF is mitigated by Origin check + JSON-only content type in functions/api/enquiry.js, tested in test/enquiry.test.mjs)
+90005	IGNORE	(Sec-Fetch-Dest: a browser-sent request header; ZAP's own requests lack it, nothing to fix server-side)
